@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RumahTeratur — Household Budget for November 2026</title>
+<meta name="description" content="RumahTeratur helps one household plan its month: income, spending by category, a 50/30/20 check, savings goals and every transaction, all in one place.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/dashboard"><span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 L22 12 H19 V21 H14 V15 H10 V21 H5 V12 H2 Z" fill="#1f5c38"/></svg></span> Rumah<span>Teratur</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#/expenses" data-nav="expenses">Expenses</a>
+      <a href="#/planner" data-nav="planner">Planner</a>
+      <a href="#/goals" data-nav="goals">Goals</a>
+      <a href="#/guide" data-nav="guide">Guide</a>
+    </nav>
+    <p class="month-pill">November 2026 · The Alvarez household · 2 adults, 2 kids</p>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section id="view-dashboard" class="view" aria-label="Dashboard">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">November 2026 · Month to date</p>
+        <h1>Every dollar has a job this month.</h1>
+        <p class="lede">Income <strong>$5,850</strong> · Spent <strong>$3,572</strong> · Saved <strong>$750</strong> · <strong>$1,528</strong> still to allocate. No guessing, no spreadsheet dread — just the month, at a glance.</p>
+        <p class="hero-actions"><a class="btn" href="#/expenses">Add an expense</a> <a class="btn ghost" href="#/planner">Check the 50/30/20 plan</a></p>
+      </div>
+      <div class="donut-card" aria-label="Where the money went">
+        <p class="card-title">Where November went</p>
+        <div class="donut" id="donut" role="img" aria-label="Donut chart of spending by category"></div>
+        <ul class="legend" id="donut-legend"></ul>
+      </div>
+    </div>
+
+    <div class="cards" id="summary-cards"></div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head"><h2>Spending vs budget</h2><a href="#/planner">Edit budgets →</a></div>
+        <div id="budget-bars"></div>
+        <p class="fine">Budget total <strong>$3,840</strong> · spent <strong id="budget-spent">$3,572</strong> · <strong>$268</strong> under budget so far.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Latest transactions</h2><a href="#/expenses">See all 31 →</a></div>
+        <ol class="tx-list" id="latest-tx"></ol>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Three things to do this week</h2></div>
+      <ol class="todo">
+        <li><strong>Move the $1,528 left</strong> — $500 to the emergency fund, the rest stays as a buffer until the 28th.</li>
+        <li><strong>Groceries are at 94% of budget</strong> with two days left — one small shop, not a big one.</li>
+        <li><strong>Subscriptions total $63 a month.</strong> The fitness app ($29) has not been opened in three weeks — cancel or use it.</li>
+      </ol>
+    </section>
+  </section>
+
+  <section id="view-expenses" class="view" aria-label="Expenses" hidden>
+    <h1>Expenses</h1>
+    <p class="lede">31 transactions, $3,572 in November. Add one and every total on this site updates at once. Data is saved in this browser only.</p>
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Add an expense</h2>
+        <form id="add-form">
+          <label>Description <input id="f-desc" required maxlength="60" placeholder="e.g. Weekly shop at Market St"></label>
+          <label>Category
+            <select id="f-cat"></select>
+          </label>
+          <label>Amount ($) <input id="f-amount" type="number" min="0.01" step="0.01" required placeholder="42.50"></label>
+          <label>Date <input id="f-date" type="date" value="2026-11-28" required></label>
+          <button class="btn" type="submit">Add expense</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+        <h2 class="sub">Filter</h2>
+        <div class="chips" id="filter-chips"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>All transactions</h2><span id="tx-count"></span></div>
+        <ol class="tx-list" id="all-tx"></ol>
+        <p class="fine">Tip: deleting a transaction updates the dashboard totals, the bars and the donut immediately.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-planner" class="view" aria-label="Planner" hidden>
+    <h1>Planner — the 50/30/20 check</h1>
+    <p class="lede">A classic rule for a household: about 50% of take-home pay on needs, 30% on wants, 20% on savings and extra debt payments. Here is where November actually lands.</p>
+    <div class="cards" id="rule-cards"></div>
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Monthly budget by category</h2>
+        <p class="fine">Change a budget and the dashboard bars move with it. Budgets are saved in this browser.</p>
+        <div id="budget-editor"></div>
+      </section>
+      <section class="panel">
+        <h2>How the rule is counted here</h2>
+        <dl class="defs">
+          <div><dt>Needs — $2,912 (50%)</dt><dd>Housing $1,450, utilities $214, groceries $612, transport $268, health $145, kids &amp; school $223 of the $320 (school lunches and books; the $97 sports club counts as a want).</dd></div>
+          <div><dt>Wants — $660 (11%)</dt><dd>Dining out $186, entertainment $94, clothing $78, subscriptions $63, home extras $142, sports club $97.</dd></div>
+          <div><dt>Savings — $750 (13%)</dt><dd>Emergency fund $500 and holiday fund $250, moved on payday.</dd></div>
+          <div><dt>Still to allocate — $1,528 (26%)</dt><dd>Unspent and unsaved at this point in the month. The plan is to move $500 more to savings before the 30th, which would bring savings to 21% — right on the rule.</dd></div>
+        </dl>
+        <p class="fine">Needs are exactly on target. Wants are well under 30%, which is why this month can end with savings above 20%.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-goals" class="view" aria-label="Goals" hidden>
+    <h1>Savings goals</h1>
+    <p class="lede">Three goals, one automatic transfer each payday. Progress is real money already set aside, not a wish.</p>
+    <div class="goals" id="goals-list"></div>
+    <section class="panel">
+      <h2>Emergency fund — the one that matters most</h2>
+      <p>$4,250 saved of a $6,000 target. That covers about six weeks of essential spending ($2,912 a month on needs). At $500 a month it is full in early March 2027. If income drops, this fund — not a credit card — is the first thing the household reaches for.</p>
+    </section>
+  </section>
+
+  <section id="view-guide" class="view" aria-label="Guide" hidden>
+    <h1>A calmer month, in six habits</h1>
+    <p class="lede">Written for a household, not a finance degree. Each habit names the money it actually saves this family.</p>
+    <ol class="guide">
+      <li><strong>Pay yourself on payday.</strong> $750 leaves the current account the morning pay lands — $500 to the emergency fund, $250 to the holiday fund. What is never seen is never spent.</li>
+      <li><strong>One grocery shop a week, with a list.</strong> Four shops of about $150 beat daily top-ups. November groceries: $612 against a $650 budget.</li>
+      <li><strong>Cap dining out at $200.</strong> Four meals out ($186) instead of eight. Cooking the fifth Friday dinner at home saves about $45 a time.</li>
+      <li><strong>Audit subscriptions every quarter.</strong> Four subscriptions cost $63 a month — $756 a year. Cancel one unused app and that is $348 back a year.</li>
+      <li><strong>Keep a $268 buffer inside the budget.</strong> The gap between the $3,840 budget and the $3,572 spent absorbs a broken appliance without touching savings.</li>
+      <li><strong>Review for ten minutes every Sunday.</strong> Open this dashboard, check the bars, move anything left over. Small, weekly, boring — that is the whole secret.</li>
+    </ol>
+    <section class="panel">
+      <h2>About this site</h2>
+      <p>RumahTeratur is a single household's working budget for November 2026 — the Alvarez family: Maya and Leo, two kids, one mortgage, one car and a metro pass each. Every figure on this site comes from the 31 real transactions listed under Expenses, and every total is computed from them in your browser. Nothing leaves this device: there is no account, no tracking and no network request. Add an expense, delete one, change a budget — the whole site recalculates on the spot.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>RumahTeratur · A household budget site · November 2026 · All figures are the Alvarez household's own month, computed live in your browser. No account, no tracking.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="format.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
